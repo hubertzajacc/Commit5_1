@@ -13,6 +13,7 @@ class Main {
         System.out.println();
         System.out.println("1 - dodaj studenta");
         System.out.println("2 - wypisz wszystkich studentow");
+        System.out.println("3 - wyszukaj studenta po imieniu");
         System.out.println("0 - wyjscie");
         System.out.print("Wybierz: ");
         String choice = scanner.nextLine().trim();
@@ -53,6 +54,25 @@ class Main {
                   + ", wiek: " + current.GetAge()
                   + ", kierunek: " + current.GetField()
                   + ", data urodzenia: " + current.GetBirthDate());
+            }
+          } catch (FileNotFoundException e) {
+            System.out.println("Baza jest pusta.");
+          }
+
+        } else if (choice.equals("3")) {
+          System.out.print("Podaj imie studenta: ");
+          String searchName = scanner.nextLine().trim();
+
+          try {
+            Student found = s.findStudentByName(searchName);
+
+            if (found != null) {
+              System.out.println(found.GetName() + " " + found.GetSurname()
+                  + ", wiek: " + found.GetAge()
+                  + ", kierunek: " + found.GetField()
+                  + ", data urodzenia: " + found.GetBirthDate());
+            } else {
+              System.out.println("Nie znaleziono studenta.");
             }
           } catch (FileNotFoundException e) {
             System.out.println("Baza jest pusta.");
