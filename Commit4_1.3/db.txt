@@ -1,0 +1,5 @@
+Ksawery;Mil;23;Pedagogika
+Janusz;Jankowski;25;zarzadzanie
+Daniellil;ss;43;ei
+Hubert;Zajaczkowski;20;EIT
+Hubert;Zajaczkowski;20;eit;10.03.2006
